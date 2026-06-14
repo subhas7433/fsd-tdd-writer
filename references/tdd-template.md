@@ -42,7 +42,9 @@ How the design will be validated — test approach and acceptance mapping.
 Unresolved technical questions.
 
 ---
-### Include only when relevant
+> **Template guidance — do NOT copy this block into the final document.** For each optional
+> item the feature actually needs, add it above as a real `## <Section>` heading; omit the
+> rest. Never emit this guidance, the heading, or "N/A" placeholders.
 - **Data Lifecycle** — migrations, retention, backups, deletion.
 - **Deployment, Environments & CI/CD** — how it ships and runs.
 - **Configuration & Secrets Management** — config surface, secret handling.

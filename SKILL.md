@@ -13,8 +13,11 @@ One run, two phases, a hard approval gate between them.
 documents; it never writes code or tests.**
 
 ## Governing principle: relevance over completeness
-The templates list many sections. Include the ones the feature actually needs; omit or
-mark "N/A — <reason>" for the rest. Detailed where detail matters; never padded.
+The templates list many sections, including an "Include only when relevant" block at the
+end. That block is **author guidance, not output**: promote the items the feature needs
+into real `##` sections and omit the rest. Never copy the "Include only when relevant"
+heading or unused / "N/A" bullets into the finished document. Detailed where detail
+matters; never padded.
 
 ## Entry modes
 Determine the mode from the request (ask if unclear), then enter at the right point:
@@ -27,11 +30,13 @@ Always locate and link the paired document; preserve the shared date + slug.
 
 ## Phase 0 — Bounded context discovery
 Runs in every entry mode, including TDD-only entries (`tdd-from-fsd`, `revise-tdd`).
-Ground the spec without over-scanning. Read when present: `README*`, `docs/` and existing
-`docs/specs/`, architecture docs, and manifests (`package.json`, `Cargo.toml`,
-`pyproject.toml`, etc.). Read specific source modules only when the user names a feature
-area pointing to them. Do not crawl the whole repo. End with a short
-**"Context found / assumptions"** note for the user to correct.
+Ground the spec without over-scanning. Read manifests (`package.json`, `Cargo.toml`,
+`pyproject.toml`, etc.) and `README*`. For `docs/` and existing `docs/specs/`, **list the
+directory first** and open only obviously-relevant files (architecture, design, prior
+specs); in large doc trees, grep for the feature's keywords rather than opening files
+wholesale. Read specific source modules only when the user names a feature area pointing to
+them. Do not crawl the whole repo. End with a short **"Context found / assumptions"** note
+for the user to correct.
 
 ## Phase 1 — FSD (interview, then write)
 1. Interview the user **one question at a time** (never batch questions). Cover purpose,
@@ -39,9 +44,13 @@ area pointing to them. Do not crawl the whole repo. End with a short
    rules, constraints, out-of-scope. Push for completeness over a happy-path.
 2. Write the FSD using `references/fsd-template.md` to
    `docs/specs/<YYYY-MM-DD>-<topic>-fsd.md`.
-3. **GATE:** ask for explicit approval. Soft signals ("ok maybe") do not pass. If the user
+3. **Traceability self-check** (before the gate): every user story has ≥1 acceptance
+   criterion; every functional requirement traces to a story/AC; no orphan stories, ACs, or
+   FRs. Fix any gap before presenting.
+4. **GATE:** ask for explicit approval. Soft signals ("ok maybe") do not pass. If the user
    requests edits, update the FSD and **ask again** — do not proceed to Phase 2 until
-   approved. In `fsd-only` mode, stop here.
+   approved. On approval, set the FSD's **Revision History / Approval Status** footer to
+   approved (date + "approved") before continuing. In `fsd-only` mode, stop after the footer.
 
 ## Phase 2 — TDD (decide, then derive)
 1. **Build-vs-buy pass.** Read the approved FSD and map it to needed capability areas with
@@ -65,7 +74,10 @@ area pointing to them. Do not crawl the whole repo. End with a short
    (e.g. self-host Postgres vs. Supabase; roll-your-own auth vs. Clerk/Auth0; self-host vs.
    Vercel/Fly). Start with the **overall stance** (self-host/build-from-scratch vs. managed
    services). Always ask the catch-all: "Any platform constraints or preferred/forbidden
-   vendors I should honor?" Record every choice with its rationale.
+   vendors I should honor?" Also surface any **included optional TDD section** that carries
+   a provider/platform choice — CI/CD, secrets management, observability, feature-flags /
+   rollout — as its own build-vs-buy decision before drafting (only when that section
+   applies). Record every choice with its rationale.
 2. Draft the TDD using `references/tdd-template.md` to
    `docs/specs/<YYYY-MM-DD>-<topic>-tdd.md`, linking back to the FSD and putting the
    build-vs-buy outcomes in the **Decision Log** (the *Key Technical Decisions &
@@ -75,7 +87,10 @@ area pointing to them. Do not crawl the whole repo. End with a short
 ## Outputs
 - FSD: `docs/specs/<YYYY-MM-DD>-<topic>-fsd.md`
 - TDD: `docs/specs/<YYYY-MM-DD>-<topic>-tdd.md`
-- Use the **actual current date**. `<topic>` is lowercase kebab-case from the feature name.
+- **Date & slug:** `new` and `fsd-only` use the **actual current date** and a fresh
+  lowercase-kebab-case `<topic>`. All resume/revision modes (`tdd-from-fsd`, `revise-fsd`,
+  `revise-tdd`) **inherit the source document's date and slug** so the pair stays linked —
+  do not re-stamp with today's date.
 - **Never silently overwrite.** If a target file exists, ask to confirm overwrite or write
   a `-2` suffixed variant.
 

@@ -50,7 +50,9 @@ Explicitly excluded.
 - **Non-blocking:** can be resolved later.
 
 ---
-### Include only when relevant
+> **Template guidance — do NOT copy this block into the final document.** For each optional
+> item the feature actually needs, add it above as a real `## <Section>` heading; omit the
+> rest. Never emit this guidance, the heading, or "N/A" placeholders.
 - **Permissions / Visibility Rules** — who can see/do what.
 - **Privacy / Compliance / Data Retention** — regulated data, retention.
 - **Accessibility & Localization** — a11y and i18n requirements.
